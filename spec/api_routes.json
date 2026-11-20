@@ -1,0 +1,14 @@
+{
+  "auth_otp": "POST /auth/otp",
+  "auth_verify": "POST /auth/verify",
+  "auth_register_otp": "POST /auth/register/otp",
+  "auth_register": "POST /auth/register",
+  "categories": "GET /categories",
+  "subcategories": "GET /categories/{category_id}/subcategories",
+  "wards": "GET /wards",
+  "prabhags": "GET /wards/{ward_id}/prabhags",
+  "locate": "GET /locate",
+  "my_complaints": "GET /complaints",
+  "file_complaint": "POST /complaints",
+  "track": "GET /track/{token_no}"
+}

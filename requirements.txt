@@ -1,0 +1,6 @@
+requests
+pillow
+cryptography
+fastapi
+httpx
+uvicorn

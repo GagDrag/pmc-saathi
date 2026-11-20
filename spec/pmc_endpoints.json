@@ -1,0 +1,21 @@
+{
+  "pmc_care": {
+    "base_url": "https://api.pmccare.in",
+    "check_mobile": "authenticationConfiguration/v1/loginWithPassword",
+    "request_otp": "authenticationConfiguration/v1/verification",
+    "verify_otp": "authenticationConfiguration/v1/verification/verify/login",
+    "validate_otp": "authenticationConfiguration/v1/verification/verify",
+    "categories": "user/v1/GrievanceCtrl/getNewCategoryList",
+    "subcategories": "user/v1/GrievanceCtrl/getNewSubCategoryList",
+    "wards": "user/v1/getWardList",
+    "prabhags": "user/v1/GrievanceCtrl/getNewPrabhag",
+    "submit_complaint": "user/v1/GrievanceCtrl/addGrievanceDirectly",
+    "my_complaints": "user/v1/GrievanceCtrl/getGrievanceListByMobile",
+    "register": "user/v1/registerUser"
+  },
+  "legacy_portal": {
+    "base_url": "https://complaint.pmc.gov.in",
+    "token_to_com_id": "rptTokenDetailsByTokenCitizen",
+    "track": "fetchComplaintTrack"
+  }
+}

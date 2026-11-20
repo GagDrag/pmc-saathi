@@ -1,0 +1,134 @@
+{
+ "auth_otp": {
+  "request": {
+   "mobile": "9876543210"
+  },
+  "response": {
+   "sent": true
+  }
+ },
+ "auth_verify": {
+  "request": {
+   "mobile": "9876543210",
+   "otp": "4321"
+  },
+  "response": {
+   "session_token": "<payload>.<signature>",
+   "expires_at": 1805000000,
+   "first_name": "Ojas",
+   "email": "ojas@example.com"
+  }
+ },
+ "categories": {
+  "request": null,
+  "response": [
+   {
+    "id": 48,
+    "name": "Road, pavement, divider, pits, repair / new speed breaker / zebra crossing"
+   },
+   {
+    "id": 12,
+    "name": "Water Supply"
+   }
+  ]
+ },
+ "subcategories": {
+  "path_params": {
+   "category_id": 48
+  },
+  "response": [
+   {
+    "id": 252,
+    "name": "Repair/re-sufacing of roads/footpaths"
+   },
+   {
+    "id": 253,
+    "name": "Repairing pothole around manhole"
+   }
+  ]
+ },
+ "wards": {
+  "response": [
+   {
+    "id": 4,
+    "name": "Kothrud - Bavdhan"
+   },
+   {
+    "id": 6,
+    "name": "Bibwewadi"
+   }
+  ]
+ },
+ "prabhags": {
+  "path_params": {
+   "ward_id": 4
+  },
+  "response": [
+   {
+    "id": 70,
+    "name": "Bavdhan - Kothrud Depot"
+   },
+   {
+    "id": 71,
+    "name": "Rambaug Colony - Shivtirth Nagar"
+   }
+  ]
+ },
+ "locate": {
+  "query": {
+   "lat": 18.508746,
+   "lon": 73.783262
+  },
+  "response": {
+   "ward_id": 4,
+   "ward_name": "Kothrud - Bavdhan",
+   "prabhag_id": 70,
+   "prabhag_name": "Bavdhan - Kothrud Depot",
+   "distance_km": 0.0
+  }
+ },
+ "my_complaints": {
+  "response": [
+   {
+    "tokenNo": "PC45011",
+    "grievanceStatus": "InProcess",
+    "citMobileNumber": "+919876543210"
+   }
+  ]
+ },
+ "file_complaint": {
+  "request": {
+   "description": "Deep pothole near the bus stop",
+   "latitude": 18.508746,
+   "longitude": 73.783262,
+   "category_id": 48,
+   "category_detail_id": 252,
+   "ward_id": 4,
+   "ward_name": "Kothrud - Bavdhan",
+   "prabhag_id": 70,
+   "prabhag_name": "Bavdhan - Kothrud Depot",
+   "image_url": "https://bucket.example.com/potholes/IMG_1.jpg",
+   "landmark": "near bus stop"
+  },
+  "response": {
+   "token_no": "PC45011"
+  }
+ },
+ "track": {
+  "path_params": {
+   "token_no": "WA256398"
+  }
+ },
+ "auth_register": {
+  "request": {
+   "first_name": "Ojas",
+   "mobile": "9876543210",
+   "otp": "4321",
+   "email": "ojas@example.com",
+   "password": "Example#123",
+   "dob": "2000-01-31",
+   "gender": "M",
+   "address": "Kothrud, Pune"
+  }
+ }
+}

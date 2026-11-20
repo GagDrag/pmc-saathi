@@ -1,0 +1,287 @@
+{
+ "check_mobile": {
+  "method": "POST",
+  "auth": false,
+  "request": {
+   "mobile": "+919876543210",
+   "facebookId": null,
+   "googleId": null,
+   "twitterId": null
+  },
+  "response": {
+   "code": 200,
+   "message": "loginWithPassword",
+   "validate": true,
+   "result": {
+    "mobile": "+919876543210",
+    "userState": "registered"
+   }
+  }
+ },
+ "request_otp": {
+  "method": "POST",
+  "auth": false,
+  "request": {
+   "mobile": "+919876543210"
+  },
+  "response": {
+   "code": 200,
+   "result": {},
+   "message": "generateVerfCode"
+  }
+ },
+ "verify_otp": {
+  "method": "POST",
+  "auth": false,
+  "request": {
+   "mobile": "+919876543210",
+   "veriCode": "4321",
+   "fcmToken": ""
+  },
+  "response": {
+   "code": 200,
+   "result": {
+    "token": "eyJhbGciOiJIUzI1NiIs.example.jwt",
+    "userId": "U38861781455196256",
+    "userState": "registered",
+    "firstName": "Ojas",
+    "emailId": "ojas@example.com"
+   }
+  },
+  "response_wrong_otp": {
+   "code": 400,
+   "result": {},
+   "message": "Invalid OTP"
+  }
+ },
+ "validate_otp": {
+  "method": "POST",
+  "auth": false,
+  "request": {
+   "mobile": "+919876543210",
+   "veriCode": "4321"
+  },
+  "response": {
+   "code": 200,
+   "result": {}
+  },
+  "response_wrong_otp": {
+   "code": "Error"
+  }
+ },
+ "categories": {
+  "method": "GET",
+  "auth": true,
+  "request": null,
+  "response": {
+   "code": 200,
+   "result": {
+    "lstCategory": [
+     {
+      "ccmId": 48,
+      "ccmName": "Road, pavement, divider, pits, repair / new speed breaker / zebra crossing"
+     },
+     {
+      "ccmId": 12,
+      "ccmName": "Water Supply"
+     }
+    ]
+   }
+  }
+ },
+ "subcategories": {
+  "method": "POST",
+  "auth": true,
+  "request": {
+   "categoryId": "48"
+  },
+  "response": {
+   "code": 200,
+   "result": {
+    "lstCategoryDetails": [
+     {
+      "ccdId": 252,
+      "ccdName": "Repair/re-sufacing of roads/footpaths"
+     },
+     {
+      "ccdId": 253,
+      "ccdName": "Repairing pothole around manhole"
+     }
+    ]
+   }
+  }
+ },
+ "wards": {
+  "method": "POST",
+  "auth": true,
+  "request": {},
+  "response": {
+   "code": 200,
+   "result": [
+    {
+     "wardId": 4,
+     "wardName": "Kothrud - Bavdhan"
+    },
+    {
+     "wardId": 4,
+     "wardName": "Kothrud - Bavdhan"
+    },
+    {
+     "wardId": 6,
+     "wardName": "Bibwewadi"
+    }
+   ]
+  }
+ },
+ "prabhags": {
+  "method": "POST",
+  "auth": true,
+  "request": {
+   "wardId": "4"
+  },
+  "response": {
+   "code": 200,
+   "result": {
+    "lstPrabhag": [
+     {
+      "prmId": 70,
+      "prmName": "Bavdhan - Kothrud Depot"
+     },
+     {
+      "prmId": 71,
+      "prmName": "Rambaug Colony - Shivtirth Nagar"
+     }
+    ]
+   }
+  }
+ },
+ "submit_complaint": {
+  "method": "POST",
+  "auth": true,
+  "request": {
+   "userId": "U38861781455196256",
+   "citMobileNumber": "+919876543210",
+   "citEmail": "ojas@example.com",
+   "citFirstName": "Ojas",
+   "citMiddleName": "NA",
+   "citLastName": "NA",
+   "categoryDetailId": 252,
+   "categoryId": 48,
+   "wardOfficeId1": 4,
+   "gisWardName": "Kothrud - Bavdhan",
+   "gisWardName_mar": "",
+   "prabhagId1": 70,
+   "gisPrabhagName": "Bavdhan - Kothrud Depot",
+   "gisPrabhagName_mar": "",
+   "pethId1": null,
+   "gisPethName": "Select",
+   "gisPethName_mar": "",
+   "gisBPPethNo": "",
+   "description": "Deep pothole near the bus stop",
+   "currentLocation": "Pune",
+   "location": "18.508746,73.783262",
+   "landmark": "near bus stop",
+   "latitude": 18.508746,
+   "longitude": 73.783262,
+   "image": "",
+   "image1": "",
+   "attachment": [
+    {
+     "type": "image",
+     "uri": "https://bucket.example.com/potholes/IMG_1.jpg"
+    }
+   ],
+   "applicationType": 1,
+   "startFrom": "",
+   "handleAt": "",
+   "artId": 1,
+   "startArtId": 1
+  },
+  "response": {
+   "code": 200,
+   "result": "PC45011",
+   "message": "Girevance added successfully"
+  },
+  "response_rejected": {
+   "code": 500,
+   "result": null,
+   "message": "Something went wrong"
+  }
+ },
+ "my_complaints": {
+  "method": "POST",
+  "auth": true,
+  "request": {
+   "citMobileNumber": "+919876543210"
+  },
+  "response": {
+   "code": 200,
+   "result": [
+    {
+     "tokenNo": "PC45011",
+     "grievanceStatus": "InProcess",
+     "citMobileNumber": "+919876543210"
+    }
+   ]
+  }
+ },
+ "register": {
+  "method": "POST",
+  "auth": false,
+  "request": {
+   "firstName": "Ojas",
+   "middleName": "",
+   "lastName": "",
+   "gender": "M",
+   "DOB": "01-31-2000",
+   "mobile": "+919876543210",
+   "address": [
+    "Kothrud, Pune"
+   ],
+   "area": "",
+   "zone": "",
+   "city": "",
+   "state": "",
+   "country": "",
+   "pinCode": "",
+   "emailId": "ojas@example.com",
+   "drivingLicence": "",
+   "referredBy": "",
+   "aadharCard": "",
+   "password": "<AES-CBC ciphertext, base64>",
+   "createdSource": "Web",
+   "sourceLocation": "Web",
+   "lang": "en",
+   "lat": 0.0,
+   "long": 0.0,
+   "fcmToken": []
+  },
+  "response": {
+   "code": 200,
+   "message": "registerUser",
+   "result": {
+    "token": "eyJhbGciOiJIUzI1NiIs.example.jwt",
+    "userId": "U100"
+   }
+  }
+ },
+ "legacy_track": {
+  "response": {
+   "complaintMaster": {
+    "tokenNo": "WA256398",
+    "isResolved": null,
+    "description": "Dear PMC, please address this civic issue..."
+   },
+   "lstTrack": [
+    {
+     "date": "30/07/2026 01:37:33 PM",
+     "action": "Assigned"
+    },
+    {
+     "date": "30/07/2026 04:51:38 PM",
+     "action": "InProcess"
+    }
+   ]
+  }
+ }
+}
